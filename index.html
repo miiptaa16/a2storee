@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <title>A2 Store</title>
+
+  <!-- Font: Playfair Display (judul) + DM Sans (teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="index.html">
+        <img src="images/logo.png" alt="A2 Store">
+            <span>
+              <b>Fashion &amp; Style</b>
+            </span>
+     </a>
+
+
+      <nav class="menu">
+        <a class="on" href="index.html">Beranda</a>
+        <a href="produk.html">Produk</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+
+      <label class="search">
+        <input type="search" placeholder="Cari produk…" aria-label="Cari produk">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </label>
+
+    </div>
+  </header>
+
+
+  <main class="wrap">
+
+    <!-- ==================== HERO ==================== -->
+    <!-- Ganti images/hero.jpg dengan foto modelmu -->
+    <section class="hero">
+
+      <div class="photo ph">
+        <img src="images/hero.png" alt="Model memakai koleksi terbaru" onerror="this.remove()">
+      </div>
+
+      <div class="txt">
+        <span class="tag">Koleksi Baru</span>
+        <h1>Anggun &amp; Berkelas <em>setiap hari</em></h1>
+        <p>Temukan koleksi terbaru kami dan pilih tampilan yang pas untuk setiap momen.</p>
+        <a class="btn" href="produk.html">Lihat Koleksi →</a>
+
+        <div class="perks">
+          <div>
+            <svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7M6 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg>
+            <span>Pengiriman cepat<br>ke seluruh Makassar dan Gowa</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></svg>
+            <span>Pembayaran aman<br>100% terpercaya</span>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H4zM17 14h3v5h-3z"/></svg>
+            <span>Layanan pelanggan<br>setiap hari</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ==================== KATEGORI ==================== -->
+    <section class="sec" id="kategori">
+
+        <div class="eyebrow">Kategori</div>
+          <div class="head">
+            <h2>Jelajahi pilihanmu</h2>
+            <a class="link" href="produk.html">Lihat semua →</a>
+        </div>
+
+
+        <div class="cats">
+            <a class="cat" href="produk.html">
+            <div class="ph"><img src="images/rajut.png" alt="" onerror="this.remove()"></div>
+            Baju Rajut
+            </a>
+            <a class="cat" href="produk.html">
+            <div class="ph"><img src="images/kemeja.png" alt="" onerror="this.remove()"></div>
+            Kemeja
+            </a>
+         <a class="cat" href="produk.html">
+             <div class="ph"><img src="images/gamis.png" alt="" onerror="this.remove()"></div>
+             Gamis
+             </a>
+             <a class="cat" href="produk.html">
+              <div class="ph"><img src="images/oneset.png" alt="" onerror="this.remove()"></div>
+              One Set
+             </a>
+            <a class="cat" href="produk.html">
+           <div class="ph"><img src="images/bawahan.png" alt="" onerror="this.remove()"></div>
+             Bawahan
+         </a>
+        </div>
+
+        </section>
+
+
+    <!-- ==================== PRODUK UNGGULAN ==================== -->
+<section class="sec" id="produk">
+
+  <div class="eyebrow">Produk Unggulan</div>
+  <div class="head">
+    <h2>Favorit pelanggan</h2>
+    <div class="nav2">
+      <button id="prev" aria-label="Sebelumnya">‹</button>
+      <button id="next" aria-label="Berikutnya">›</button>
+    </div>
+  </div>
+
+  <div class="prods" id="prods">
+
+    <!-- Produk 1 -->
+    <article class="card">
+      <div class="ph">
+        <span class="badge">-20%</span>
+        <img src="images/hm1.png" alt="Sweater rajut oversize" onerror="this.remove()">
+      </div>
+      <h3>Sweater Rajut Oversize</h3>
+      <div class="stars">★★★★☆<span>(124)</span></div>
+      <div class="price">Rp199.200<s>Rp249.000</s></div>
+       <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+    </article>
+
+    <!-- Produk 2 -->
+    <article class="card">
+      <div class="ph">
+        <span class="badge">-15%</span>
+        <img src="images/hm2.png" alt="Vest rajut" onerror="this.remove()">
+      </div>
+      <h3>Kemeja Jeans</h3>
+      <div class="stars">★★★★☆<span>(98)</span></div>
+      <div class="price">Rp169.150<s>Rp199.000</s></div>
+      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+    </article>
+
+    <!-- Produk 3 -->
+    <article class="card">
+      <div class="ph">
+        <span class="badge">-25%</span>
+        <img src="images/hm3.png" alt="Kemeja motif" onerror="this.remove()">
+      </div>
+      <h3>Kemeja Stripe Bordir</h3>
+      <div class="stars">★★★★☆<span>(76)</span></div>
+      <div class="price">Rp224.250<s>Rp299.000</s></div>
+      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+    </article>
+
+    <!-- Produk 4 -->
+    <article class="card">
+      <div class="ph">
+        <span class="badge">-10%</span>
+        <img src="images/hm4.png" alt="Dress polkadot" onerror="this.remove()">
+      </div>
+      <h3>Kemaja Jeans Zipper</h3>
+      <div class="stars">★★★★☆<span>(63)</span></div>
+      <div class="price">Rp269.100<s>Rp299.000</s></div>
+      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+    </article>
+
+    <!-- Produk 5 -->
+    <article class="card">
+      <div class="ph">
+        <span class="badge">-15%</span>
+        <img src="images/hm5.png" alt="Produk 5" onerror="this.remove()">
+      </div>
+      <h3>Kemeja Stripe</h3>
+      <div class="stars">★★★★☆<span>(50)</span></div>
+      <div class="price">Rp170.000<s>Rp200.000</s></div>
+      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+    </article>
+
+    <!-- Produk 6 -->
+    <article class="card">
+      <div class="ph">
+        <span class="badge">-10%</span>
+        <img src="images/hm6.png" alt="Produk 5" onerror="this.remove()">
+      </div>
+      <h3>Gamis Bunga</h3>
+      <div class="stars">★★★★☆<span>(50)</span></div>
+      <div class="price">Rp153.000<s>Rp170.000</s></div>
+      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+    </article>
+
+    <!-- Produk 7 -->
+    <article class="card">
+      <div class="ph">
+        <span class="badge">-5%</span>
+        <img src="images/hm7.png" alt="Produk 5" onerror="this.remove()">
+      </div>
+      <h3>Cardigan Rajut</h3>
+      <div class="stars">★★★★☆<span>(50)</span></div>
+      <div class="price">Rp128.250<s>Rp135.000</s></div>
+      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+    </article>
+
+  </div><!-- akhir .prods -->
+
+</section>
+
+
+    <!-- ==================== BANNER PROMO ==================== -->
+    <section class="promo">
+
+      <div class="photo ph">
+        <img src="images/promo.png" alt="" onerror="this.remove()">
+      </div>
+
+      <div class="txt">
+        <span class="tag">Penawaran Spesial</span>
+        <h2>Diskon hingga 30%<span>untuk koleksi terbaru</span></h2>
+        <p>Jangan lewatkan kesempatan memanjakan dirimu!</p>
+        <a class="btn m" href="produk.html">Lihat Koleksi →</a>
+      </div>
+
+    </section>
+
+
+    <!-- ==================== KEUNGGULAN LAYANAN ==================== -->
+    <div class="feat">
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/></svg>
+        <span><b>Gratis ongkir</b>min. belanja Rp300.000</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8M4 4v5h5"/></svg>
+        <span><b>Tukar mudah</b>dalam 7 hari</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>
+        <span><b>Pembayaran aman</b>transfer &amp; e-wallet</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H4zM17 14h3v5h-3z"/></svg>
+        <span><b>Layanan pelanggan</b>via WhatsApp</span>
+      </div>
+    </div>
+
+  </main>
+
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="kontak">
+    <div class="wrap">
+
+      <div class="fgrid">
+
+  <div>
+    <a class="logo" href="index.html">
+      <img src="images/footer.png" alt="A2 Store">
+    </a>
+    <p>Fashion wanita yang nyaman, rapi, dan siap menemani harimu.</p>
+  </div>
+
+  <div>
+    <h4>Tautan</h4>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="toko.html">Produk</a></li>
+      <li><a href="tentang.html">Tentang Kami</a></li>
+      <li><a href="kontak.html">Kontak</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h4>Ikuti kami</h4>
+    <div class="soc">
+      <a href="https://www.instagram.com/2a_boutiquestore/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      </a>
+      <a href="https://wa.me/6281245710261" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 9z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div>
+    <h4>Newsletter</h4>
+    <p>Dapatkan info promo dan koleksi terbaru.</p>
+    <div class="news">
+      <input type="email" placeholder="Alamat email kamu" aria-label="Email">
+      <button aria-label="Kirim">➤</button>
+    </div>
+  </div>
+
+</div>
+
+      <div class="copy">
+        <span>© 2026 A2 Store. Hak cipta dilindungi.</span>
+        <span>Syarat &amp; Ketentuan | Kebijakan Privasi</span>
+      </div>
+
+    </div>
+  </footer>
+
+<script>
+
+  const NOMOR_WA = '6281245710261';
+
+  document.querySelectorAll('.card').forEach(card => {
+    const nama  = card.querySelector('h3').textContent;
+    const harga = card.querySelector('.price').firstChild.textContent;
+    const pesan = `Halo A2 Store, saya mau pesan:\n${nama}\nHarga: ${harga}`;
+
+    card.querySelector('.add').href =
+      `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+  });
+
+  const list = document.getElementById('prods');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+
+  function step() {
+    const card = list.querySelector('.card');
+    return card.offsetWidth + 20;
+  }
+
+  function updateArrows() {
+    prev.disabled = list.scrollLeft <= 2;
+    next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
+  }
+
+  prev.addEventListener('click', () => list.scrollBy({ left: -step() }));
+  next.addEventListener('click', () => list.scrollBy({ left: step() }));
+  list.addEventListener('scroll', updateArrows);
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+</script>
+
+</body>
+</html>

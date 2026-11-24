@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <title>Kontak | A2 Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="kontak.css">
+</head>
+
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="index.html">
+        <img src="images/logo.png" alt="A2 Store">
+        <span><b>Fashion &amp; Style</b></span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Beranda</a>
+        <a href="produk.html">Produk</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a class="on" href="kontak.html">Kontak</a>
+      </nav>
+
+      <label class="search">
+        <input type="search" placeholder="Cari produk…" aria-label="Cari produk">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </label>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ==================== JUDUL HALAMAN ==================== -->
+    <section class="page-hero">
+      <span class="tag">Hubungi Kami</span>
+      <h1>Kami siap <em>membantu kamu</em></h1>
+      <p>Tanya ukuran, model, atau stok. Kami balas lewat WhatsApp.</p>
+    </section>
+
+    <!-- ==================== INFO + FORM ==================== -->
+    <section class="sec contact">
+
+      <!-- Info kontak -->
+      <div class="info">
+        <div class="eyebrow">Info Kontak</div>
+        <h2>Temukan kami</h2>
+
+        <a class="ci" href="https://wa.me/6281245710261" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 9z"/></svg></span>
+          <span><b>WhatsApp</b>0812-4571-0261</span>
+        </a>
+
+        <a class="ci" href="https://www.instagram.com/2a_boutiquestore/" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></span>
+          <span><b>Instagram</b>@2a_boutiquestore</span>
+        </a>
+
+        <div class="ci">
+          <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span><b>Alamat</b>Perumahan Saumata Indah</span>
+        </div>
+
+        <div class="ci">
+          <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <!-- Ganti dengan jam layananmu -->
+          <span><b>Jam layanan</b>Setiap hari, 09.00 – 21.00 WITA</span>
+        </div>
+
+        <p class="note">Pengiriman cepat ke seluruh Makassar dan Gowa.</p>
+      </div>
+
+      <!-- Form (dikirim lewat WhatsApp) -->
+      <form class="form" id="form">
+        <h3>Kirim pesan</h3>
+        <p class="sub">Isi form ini, lalu pesanmu terkirim ke WhatsApp kami.</p>
+
+        <label>
+          Nama
+          <input type="text" id="nama" placeholder="Nama kamu" required>
+        </label>
+
+        <label>
+          Topik
+          <select id="topik">
+            <option>Tanya produk</option>
+            <option>Tanya ukuran</option>
+            <option>Status pesanan</option>
+            <option>Tukar barang</option>
+            <option>Lainnya</option>
+          </select>
+        </label>
+
+        <label>
+          Pesan
+          <textarea id="pesan" rows="5" placeholder="Tulis pesanmu di sini…" required></textarea>
+        </label>
+
+        <button type="submit" class="btn m">Kirim via WhatsApp →</button>
+      </form>
+
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="sec">
+      <div class="eyebrow">FAQ</div>
+      <div class="head">
+        <h2>Pertanyaan yang sering diajukan</h2>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>Bagaimana cara memesan?</summary>
+          <p>Pilih produk di halaman Produk, klik "Pesan Sekarang", lalu kirim chat WhatsApp yang sudah terisi otomatis.</p>
+        </details>
+        <details>
+          <summary>Pembayaran bisa lewat apa saja?</summary>
+          <p>Kami menerima transfer dan e-wallet.</p>
+        </details>
+        <details>
+          <summary>Berapa minimal belanja untuk gratis ongkir?</summary>
+          <p>Gratis ongkir untuk belanja minimal Rp300.000.</p>
+        </details>
+        <details>
+          <summary>Apakah barang bisa ditukar?</summary>
+          <p>Bisa, penukaran dilayani dalam 7 hari. Hubungi kami lewat WhatsApp untuk prosesnya.</p>
+        </details>
+        <details>
+          <summary>Ke mana saja pengiriman?</summary>
+          <p>Pengiriman cepat ke seluruh Makassar dan Gowa.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ==================== KEUNGGULAN ==================== -->
+    <div class="feat">
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/></svg>
+        <span><b>Gratis ongkir</b>min. belanja Rp300.000</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8M4 4v5h5"/></svg>
+        <span><b>Tukar mudah</b>dalam 7 hari</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>
+        <span><b>Pembayaran aman</b>transfer &amp; e-wallet</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H4zM17 14h3v5h-3z"/></svg>
+        <span><b>Layanan pelanggan</b>via WhatsApp</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="kontak">
+    <div class="wrap">
+      <div class="fgrid">
+
+        <div>
+          <a class="logo" href="index.html">
+            <img src="images/footer.png" alt="A2 Store">
+          </a>
+          <p>Fashion wanita yang nyaman, rapi, dan siap menemani harimu.</p>
+        </div>
+
+        <div>
+          <h4>Tautan</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Ikuti kami</h4>
+          <div class="soc">
+            <a href="https://www.instagram.com/2a_boutiquestore/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+            </a>
+            <a href="https://wa.me/6281245710261" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 9z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Newsletter</h4>
+          <p>Dapatkan info promo dan koleksi terbaru.</p>
+          <div class="news">
+            <input type="email" placeholder="Alamat email kamu" aria-label="Email">
+            <button aria-label="Kirim">➤</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="copy">
+        <span>© 2026 A2 Store. Hak cipta dilindungi.</span>
+        <span>Syarat &amp; Ketentuan | Kebijakan Privasi</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const NOMOR_WA = '6281245710261';
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+
+    const nama  = document.getElementById('nama').value.trim();
+    const topik = document.getElementById('topik').value;
+    const pesan = document.getElementById('pesan').value.trim();
+
+    const teks = `Halo A2 Store,\nNama: ${nama}\nTopik: ${topik}\n\n${pesan}`;
+    window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`, '_blank', 'noopener');
+  });
+</script>
+
+</body>
+</html>

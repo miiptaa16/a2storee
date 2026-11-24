@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <title>Produk | A2 Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="produk.css">
+</head>
+
+<body>
+
+  <!-- ==================== HEADER ==================== -->
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="index.html">
+        <img src="images/logo.png" alt="A2 Store">
+        <span><b>Fashion &amp; Style</b></span>
+      </a>
+
+      <nav class="menu">
+        <a href="index.html">Beranda</a>
+        <a class="on" href="produk.html">Produk</a>
+        <a href="tentang.html">Tentang Kami</a>
+        <a href="kontak.html">Kontak</a>
+      </nav>
+
+      <label class="search">
+        <input type="search" id="cari" placeholder="Cari produk…" aria-label="Cari produk">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </label>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ==================== JUDUL HALAMAN ==================== -->
+    <section class="page-hero">
+      <span class="tag">Koleksi Kami</span>
+      <h1>Semua <em>Produk</em></h1>
+      <p>Pilih fashion favoritmu, lalu pesan langsung lewat WhatsApp.</p>
+    </section>
+
+    <!-- ==================== FILTER ==================== -->
+    <section class="toolbar">
+      <div class="chips" id="chips">
+        <button class="chip on" data-kat="semua">Semua</button>
+        <button class="chip" data-kat="rajut">Baju Rajut</button>
+        <button class="chip" data-kat="kemeja">Kemeja</button>
+        <button class="chip" data-kat="gamis">Gamis</button>
+        <button class="chip" data-kat="oneset">One Set</button>
+        <button class="chip" data-kat="bawahan">Bawahan</button>
+      </div>
+
+      <div class="sort">
+        <label for="urut">Urutkan</label>
+        <select id="urut">
+          <option value="default">Terbaru</option>
+          <option value="murah">Harga terendah</option>
+          <option value="mahal">Harga tertinggi</option>
+          <option value="diskon">Diskon terbesar</option>
+        </select>
+      </div>
+    </section>
+
+    <p class="count" id="count"></p>
+
+    <!-- ==================== DAFTAR PRODUK ==================== -->
+    <section class="grid" id="grid"></section>
+
+    <div class="empty" id="empty" hidden>
+      <p>Produk tidak ditemukan.</p>
+      <button class="btn m" id="reset">Tampilkan semua</button>
+    </div>
+
+    <!-- ==================== KEUNGGULAN ==================== -->
+    <div class="feat">
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l3 3v4h-7"/></svg>
+        <span><b>Gratis ongkir</b>min. belanja Rp300.000</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8M4 4v5h5"/></svg>
+        <span><b>Tukar mudah</b>dalam 7 hari</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>
+        <span><b>Pembayaran aman</b>transfer &amp; e-wallet</span>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2M4 14h3v5H4zM17 14h3v5h-3z"/></svg>
+        <span><b>Layanan pelanggan</b>via WhatsApp</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="kontak">
+    <div class="wrap">
+      <div class="fgrid">
+
+        <div>
+          <a class="logo" href="index.html">
+            <img src="images/footer.png" alt="A2 Store">
+          </a>
+          <p>Fashion wanita yang nyaman, rapi, dan siap menemani harimu.</p>
+        </div>
+
+        <div>
+          <h4>Tautan</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Ikuti kami</h4>
+          <div class="soc">
+            <a href="https://www.instagram.com/2a_boutiquestore/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+            </a>
+            <a href="https://wa.me/6281245710261" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 9z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Newsletter</h4>
+          <p>Dapatkan info promo dan koleksi terbaru.</p>
+          <div class="news">
+            <input type="email" placeholder="Alamat email kamu" aria-label="Email">
+            <button aria-label="Kirim">➤</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="copy">
+        <span>© 2026 A2 Store. Hak cipta dilindungi.</span>
+        <span>Syarat &amp; Ketentuan | Kebijakan Privasi</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const NOMOR_WA = '6281245710261';
+
+  /* ============================================
+     DATA PRODUK
+     Untuk menambah produk, cukup salin satu baris
+     dan ubah isinya.
+     kat: rajut | kemeja | gamis | oneset | bawahan
+     ============================================ */
+  const PRODUK = [
+    { nama: 'Sweater Rajut Oversize', kat: 'rajut',  harga: 199200, asli: 249000, rating: 124, img: 'images/hm1.png' },
+    { nama: 'Kemeja Jeans',           kat: 'kemeja', harga: 169150, asli: 199000, rating: 98,  img: 'images/hm2.png' },
+    { nama: 'Kemeja Stripe Bordir',   kat: 'kemeja', harga: 224250, asli: 299000, rating: 76,  img: 'images/hm3.png' },
+    { nama: 'Kemeja Jeans Zipper',    kat: 'kemeja', harga: 269100, asli: 299000, rating: 63,  img: 'images/hm4.png' },
+    { nama: 'Kemeja Stripe',          kat: 'kemeja', harga: 170000, asli: 200000, rating: 50,  img: 'images/hm5.png' },
+    { nama: 'Gamis Bunga',            kat: 'gamis',  harga: 153000, asli: 170000, rating: 50,  img: 'images/hm6.png' },
+    { nama: 'Cardigan Rajut',         kat: 'rajut',  harga: 128250, asli: 135000, rating: 50,  img: 'images/hm7.png' }
+  ];
+
+  const rp = n => 'Rp' + n.toLocaleString('id-ID');
+  const diskon = p => Math.round((1 - p.harga / p.asli) * 100);
+
+  const grid   = document.getElementById('grid');
+  const empty  = document.getElementById('empty');
+  const count  = document.getElementById('count');
+  const cari   = document.getElementById('cari');
+  const urut   = document.getElementById('urut');
+  const chips  = document.querySelectorAll('.chip');
+
+  let kategori = 'semua';
+
+  function kartu(p) {
+    const pesan = `Halo A2 Store, saya mau pesan:\n${p.nama}\nHarga: ${rp(p.harga)}`;
+    const wa = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+    return `
+      <article class="card">
+        <div class="ph">
+          <span class="badge">-${diskon(p)}%</span>
+          <img src="${p.img}" alt="${p.nama}" loading="lazy" onerror="this.remove()">
+        </div>
+        <h3>${p.nama}</h3>
+        <div class="stars">★★★★☆<span>(${p.rating})</span></div>
+        <div class="price">${rp(p.harga)}<s>${rp(p.asli)}</s></div>
+        <a class="add" href="${wa}" target="_blank" rel="noopener">Pesan Sekarang</a>
+      </article>`;
+  }
+
+  function tampil() {
+    const kata = cari.value.trim().toLowerCase();
+
+    let hasil = PRODUK.filter(p =>
+      (kategori === 'semua' || p.kat === kategori) &&
+      p.nama.toLowerCase().includes(kata)
+    );
+
+    if (urut.value === 'murah')  hasil.sort((a, b) => a.harga - b.harga);
+    if (urut.value === 'mahal')  hasil.sort((a, b) => b.harga - a.harga);
+    if (urut.value === 'diskon') hasil.sort((a, b) => diskon(b) - diskon(a));
+
+    grid.innerHTML = hasil.map(kartu).join('');
+    empty.hidden = hasil.length > 0;
+    count.textContent = `Menampilkan ${hasil.length} produk`;
+  }
+
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('on'));
+    c.classList.add('on');
+    kategori = c.dataset.kat;
+    tampil();
+  }));
+
+  cari.addEventListener('input', tampil);
+  urut.addEventListener('change', tampil);
+
+  document.getElementById('reset').addEventListener('click', () => {
+    cari.value = '';
+    urut.value = 'default';
+    kategori = 'semua';
+    chips.forEach(x => x.classList.toggle('on', x.dataset.kat === 'semua'));
+    tampil();
+  });
+
+  /* Buka dari beranda dengan kategori tertentu, mis. produk.html?kat=gamis */
+  const q = new URLSearchParams(location.search).get('kat');
+  if (q) {
+    const target = document.querySelector(`.chip[data-kat="${q}"]`);
+    if (target) target.click();
+  }
+
+  tampil();
+</script>
+
+</body>
+</html>
