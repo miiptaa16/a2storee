@@ -580,6 +580,8 @@ h2 {
   background: linear-gradient(100deg, var(--blush), var(--blush2));
   display: flex;
   align-items: center;
+  justify-content: flex-start;
+  text-align: left;
   margin-top: 48px;
 }
 
@@ -623,12 +625,6 @@ h2 {
   inset: 0;
   z-index: 1;
   background: linear-gradient(90deg, var(--blush), transparent 30%);
-}
-
-.promo .script {
-  top: 22%;
-  right: 5%;
-  font-size: 17px;
 }
 
 /* ==========================================
@@ -675,11 +671,6 @@ h2 {
 /* ==========================================
    FOOTER
    ========================================== */
-
-/* ==========================================
-   FOOTER
-   ========================================== */
-
 footer {
   background: var(--footer);
   color: #e9dcd9;
@@ -798,7 +789,6 @@ footer p {
 
 /* ==========================================
    HALAMAN PRODUK
-   (dimuat setelah style.css)
    ========================================== */
 
 /* ---------- Judul halaman ---------- */
