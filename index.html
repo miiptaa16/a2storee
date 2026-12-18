@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animasi.css">
 </head>
 
 <body>
@@ -131,85 +132,57 @@
     <!-- Produk 1 -->
     <article class="card">
       <div class="ph">
-        <span class="badge">-20%</span>
-        <img src="images/hm1.png" alt="Sweater rajut oversize" onerror="this.remove()">
+        <img src="images/hm1.png" alt="Sweater Rajut Oversize" onerror="this.remove()">
       </div>
-      <h3>Sweater Rajut Oversize</h3>
-      <div class="stars">★★★★☆<span>(124)</span></div>
-      <div class="price">Rp199.200<s>Rp249.000</s></div>
-       <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+      <h3>Aurora Knit Sweater</h3>
     </article>
 
     <!-- Produk 2 -->
     <article class="card">
       <div class="ph">
-        <span class="badge">-15%</span>
-        <img src="images/hm2.png" alt="Vest rajut" onerror="this.remove()">
+        <img src="images/hm2.png" alt="Kemeja Jeans" onerror="this.remove()">
       </div>
-      <h3>Kemeja Jeans</h3>
-      <div class="stars">★★★★☆<span>(98)</span></div>
-      <div class="price">Rp169.150<s>Rp199.000</s></div>
-      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+      <h3>Dahlia Shirt</h3>
     </article>
 
     <!-- Produk 3 -->
     <article class="card">
       <div class="ph">
-        <span class="badge">-25%</span>
-        <img src="images/hm3.png" alt="Kemeja motif" onerror="this.remove()">
+        <img src="images/hm3.png" alt="Kemeja Stripe Bordir" onerror="this.remove()">
       </div>
-      <h3>Kemeja Stripe Bordir</h3>
-      <div class="stars">★★★★☆<span>(76)</span></div>
-      <div class="price">Rp224.250<s>Rp299.000</s></div>
-      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+      <h3>Denim Classic Shirt</h3>
     </article>
 
     <!-- Produk 4 -->
     <article class="card">
       <div class="ph">
-        <span class="badge">-10%</span>
-        <img src="images/hm4.png" alt="Dress polkadot" onerror="this.remove()">
+        <img src="images/hm4.png" alt="Kemeja Jeans Zipper" onerror="this.remove()">
       </div>
-      <h3>Kemaja Jeans Zipper</h3>
-      <div class="stars">★★★★☆<span>(63)</span></div>
-      <div class="price">Rp269.100<s>Rp299.000</s></div>
-      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+      <h3>Denim Zipper Shirt</h3>
     </article>
 
     <!-- Produk 5 -->
     <article class="card">
       <div class="ph">
-        <span class="badge">-15%</span>
-        <img src="images/hm5.png" alt="Produk 5" onerror="this.remove()">
+        <img src="images/hm5.png" alt="Kemeja Stripe" onerror="this.remove()">
       </div>
-      <h3>Kemeja Stripe</h3>
-      <div class="stars">★★★★☆<span>(50)</span></div>
-      <div class="price">Rp170.000<s>Rp200.000</s></div>
-      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+      <h3>Monochrome Stripe Shirt</h3>
     </article>
 
     <!-- Produk 6 -->
     <article class="card">
       <div class="ph">
-        <span class="badge">-10%</span>
-        <img src="images/hm6.png" alt="Produk 5" onerror="this.remove()">
+        <img src="images/hm6.png" alt="Gamis Bunga" onerror="this.remove()">
       </div>
-      <h3>Gamis Bunga</h3>
-      <div class="stars">★★★★☆<span>(50)</span></div>
-      <div class="price">Rp153.000<s>Rp170.000</s></div>
-      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+      <h3>Queen Elora Dress</h3>
     </article>
 
     <!-- Produk 7 -->
     <article class="card">
       <div class="ph">
-        <span class="badge">-5%</span>
-        <img src="images/hm7.png" alt="Produk 5" onerror="this.remove()">
+        <img src="images/hm7.png" alt="Cardigan Rajut" onerror="this.remove()">
       </div>
-      <h3>Cardigan Rajut</h3>
-      <div class="stars">★★★★☆<span>(50)</span></div>
-      <div class="price">Rp128.250<s>Rp135.000</s></div>
-      <a class="add" href="#" target="_blank" rel="noopener">Pesan Sekarang</a>
+      <h3>Rose Knit Cardigan</h3>
     </article>
 
   </div><!-- akhir .prods -->
@@ -312,37 +285,56 @@
   </footer>
 
 <script>
+(function () {
+  var prods = document.getElementById('prods');
+  var prev  = document.getElementById('prev');
+  var next  = document.getElementById('next');
+  if (!prods || !prev || !next) return;
 
-  const NOMOR_WA = '6281245710261';
-
-  document.querySelectorAll('.card').forEach(card => {
-    const nama  = card.querySelector('h3').textContent;
-    const harga = card.querySelector('.price').firstChild.textContent;
-    const pesan = `Halo A2 Store, saya mau pesan:\n${nama}\nHarga: ${harga}`;
-
-    card.querySelector('.add').href =
-      `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+  // 1) Gandakan semua kartu sebagai "kloningan" di belakang daftar asli
+  var asli = Array.prototype.slice.call(prods.querySelectorAll('.card'));
+  var klon = asli.map(function (k) {
+    var c = k.cloneNode(true);
+    c.setAttribute('aria-hidden', 'true');
+    c.dataset.rv = '1';            // lewati animasi muncul-saat-scroll
+    prods.appendChild(c);
+    return c;
   });
 
-  const list = document.getElementById('prods');
-  const prev = document.getElementById('prev');
-  const next = document.getElementById('next');
-
-  function step() {
-    const card = list.querySelector('.card');
-    return card.offsetWidth + 20;
+  // Lebar satu putaran penuh (dari kartu pertama asli ke kartu pertama kloningan)
+  function lebarPutaran() {
+    return klon[0].offsetLeft - asli[0].offsetLeft;
+  }
+  function langkah() {
+    return asli[0].offsetWidth + 20;   // lebar kartu + jarak 20px
+  }
+  function lompat(x) {                 // pindah posisi seketika, tanpa animasi
+    prods.scrollTo({ left: x, behavior: 'instant' });
   }
 
-  function updateArrows() {
-    prev.disabled = list.scrollLeft <= 2;
-    next.disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 2;
-  }
+  // 2) Tombol
+  next.addEventListener('click', function () {
+    var w = lebarPutaran();
+    if (prods.scrollLeft >= w) lompat(prods.scrollLeft - w);
+    prods.scrollBy({ left: langkah(), behavior: 'smooth' });
+  });
 
-  prev.addEventListener('click', () => list.scrollBy({ left: -step() }));
-  next.addEventListener('click', () => list.scrollBy({ left: step() }));
-  list.addEventListener('scroll', updateArrows);
-  window.addEventListener('resize', updateArrows);
-  updateArrows();
+  prev.addEventListener('click', function () {
+    var w = lebarPutaran();
+    if (prods.scrollLeft < langkah()) lompat(prods.scrollLeft + w);
+    prods.scrollBy({ left: -langkah(), behavior: 'smooth' });
+  });
+
+  // 3) Setelah berhenti bergeser, kembalikan diam-diam ke putaran pertama
+  var timer;
+  prods.addEventListener('scroll', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var w = lebarPutaran();
+      if (prods.scrollLeft >= w) lompat(prods.scrollLeft - w);
+    }, 160);
+  }, { passive: true });
+})();
 </script>
 
 </body>

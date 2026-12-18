@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="produk.css">
+  <link rel="stylesheet" href="animasi.css">
 </head>
 
 <body>
@@ -153,44 +153,9 @@
     </div>
   </footer>
 
+<script src="produk.js"></script>
 <script>
-  const NOMOR_WA = '6281245710261';
-
-  /* ============================================
-     DATA PRODUK
-     ============================================ */
-  const PRODUK = [
-    { nama: 'Sweater Rajut Oversize', kat: 'rajut',  harga: 199200, asli: 249000, rating: 124, img: 'images/10.png' },
-    { nama: 'Kemeja Jeans',           kat: 'kemeja', harga: 169150, asli: 199000, rating: 98,  img: 'images/11.png' },
-    { nama: 'Kemeja Stripe Bordir',   kat: 'kemeja', harga: 224250, asli: 299000, rating: 76,  img: 'images/12.png' },
-    { nama: 'Kemeja Jeans Zipper',    kat: 'kemeja', harga: 269100, asli: 299000, rating: 63,  img: 'images/13.png' },
-    { nama: 'Kemeja Stripe',          kat: 'kemeja', harga: 170000, asli: 200000, rating: 50,  img: 'images/14.png' },
-    { nama: 'Gamis Bunga',            kat: 'gamis',  harga: 153000, asli: 170000, rating: 50,  img: 'images/15.png' },
-    { nama: 'Cardigan Rajut',         kat: 'rajut',  harga: 128250, asli: 135000, rating: 50,  img: 'images/16.png' },
-    { nama: 'One Set Blouse & Skirt', kat: 'oneset',  harga: 255000, asli: 300000, rating: 50,  img: 'images/17.png' },
-    { nama: 'Rok Plisket',            kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/18.png' },
-    { nama: 'Rok Jeans',              kat: 'bawahan',harga: 170000, asli: 200000, rating: 50,  img: 'images/19.png' },
-    { nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/20.png' },
-    { nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/21.png' },
-    { nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/22.png' },
-    { nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/23.png' },
-    { nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/24.png' },
-    { nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/25.png' },
-    { nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/26.png' },
-    { nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/27.png' },
-    { nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/28.png' },
-    { nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/29.png' },
-    { nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/30.png' },
-    {nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/31.png' }, 
-    {nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/32.png' },  
-    {nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/33.png' },
-    {nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/34.png' },
-    {nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/35.png' },
-    {nama: 'Rok Plisket Polos',       kat: 'bawahan',harga: 119000, asli: 150000, rating: 50,  img: 'images/36.png' },
-  ];
-
-  const rp = n => 'Rp' + n.toLocaleString('id-ID');
-  const diskon = p => Math.round((1 - p.harga / p.asli) * 100);
+  let PRODUK = [];
 
   const grid   = document.getElementById('grid');
   const empty  = document.getElementById('empty');
@@ -202,18 +167,22 @@
   let kategori = 'semua';
 
   function kartu(p) {
-    const pesan = `Halo A2 Store, saya mau pesan:\n${p.nama}\nHarga: ${rp(p.harga)}`;
-    const wa = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesan)}`;
+    const badge = p.diskonPct > 0 ? `<span class="badge">-${p.diskonPct}%</span>` : '';
+    const asli = p.asli ? `<s>${rp(p.asli)}</s>` : '';
+    const foto = p.img
+      ? `<img src="${p.img}" alt="${p.nama}" loading="lazy" onerror="this.remove()">`
+      : '';
     return `
       <article class="card">
-        <div class="ph">
-          <span class="badge">-${diskon(p)}%</span>
-          <img src="${p.img}" alt="${p.nama}" loading="lazy" onerror="this.remove()">
-        </div>
-        <h3>${p.nama}</h3>
-        <div class="stars">★★★★☆<span>(${p.rating})</span></div>
-        <div class="price">${rp(p.harga)}<s>${rp(p.asli)}</s></div>
-        <a class="add" href="${wa}" target="_blank" rel="noopener">Pesan Sekarang</a>
+        <a class="card-link" href="produk-detail.html?slug=${p.slug}">
+          <div class="ph">
+            ${badge}
+            ${foto}
+          </div>
+          <h3>${p.nama}</h3>
+          <div class="price">${rp(p.harga)}${asli}</div>
+        </a>
+        <a class="add" href="${tautanWa(p)}" target="_blank" rel="noopener">Pesan Sekarang</a>
       </article>`;
   }
 
@@ -227,7 +196,7 @@
 
     if (urut.value === 'murah')  hasil.sort((a, b) => a.harga - b.harga);
     if (urut.value === 'mahal')  hasil.sort((a, b) => b.harga - a.harga);
-    if (urut.value === 'diskon') hasil.sort((a, b) => diskon(b) - diskon(a));
+    if (urut.value === 'diskon') hasil.sort((a, b) => b.diskonPct - a.diskonPct);
 
     grid.innerHTML = hasil.map(kartu).join('');
     empty.hidden = hasil.length > 0;
@@ -252,14 +221,23 @@
     tampil();
   });
 
-  /* Buka dari beranda dengan kategori tertentu, mis. produk.html?kat=gamis */
-  const q = new URLSearchParams(location.search).get('kat');
-  if (q) {
-    const target = document.querySelector(`.chip[data-kat="${q}"]`);
-    if (target) target.click();
-  }
+  muatProduk().then(data => {
+    PRODUK = data;
 
-  tampil();
+    const q = new URLSearchParams(location.search).get('kat');
+    if (q) {
+      const target = document.querySelector(`.chip[data-kat="${q}"]`);
+      if (target) {
+        target.click();
+        return;
+      }
+    }
+
+    tampil();
+  }).catch(() => {
+    count.textContent = 'Gagal memuat produk.';
+    empty.hidden = false;
+  });
 </script>
 
 </body>

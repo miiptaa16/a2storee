@@ -1,0 +1,114 @@
+/* ==========================================================
+   ANIMASI UNIVERSAL A2 STORE
+   Dipakai di semua halaman. Pasangannya: animasi.js
+   ========================================================== */
+
+html { scroll-behavior: smooth; }
+
+@keyframes a2-muncul  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes a2-turun   { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+@keyframes a2-zoomout { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes a2-ambang  { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-1.5deg); } }
+@keyframes a2-buka    { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Saat halaman dibuka / ditinggalkan ---------- */
+body { animation: a2-muncul .5s ease backwards; }
+body.keluar { opacity: 0; transition: opacity .22s ease; }
+
+header { animation: a2-turun .6s cubic-bezier(.2, .7, .2, 1) backwards; }
+
+/* ---------- Muncul saat di-scroll (diatur animasi.js) ---------- */
+/* Selector diperkuat (.rv.rv.rv) supaya menang dari transition bawaan kartu/kategori */
+.rv.rv.rv {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .7s ease, transform .8s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.rv.rv.rv.rv-zoom  { transform: scale(1.06); }
+.rv.rv.rv.rv-kiri  { transform: translateX(-36px); }
+.rv.rv.rv.rv-kanan { transform: translateX(36px); }
+.rv.rv.rv.in { opacity: 1; transform: none; }
+
+/* ---------- Navbar ---------- */
+.logo img { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.logo:hover img { transform: rotate(-4deg) scale(1.06); }
+
+.menu a { transition: color .25s ease, border-color .25s ease; }
+.menu a:hover { color: var(--mauve); border-color: var(--line); }
+.menu a.on:hover { border-color: var(--mauve); }
+
+.search { transition: width .35s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease, background .3s ease; }
+.search:focus-within { width: 290px; background: #fff; box-shadow: 0 0 0 2px var(--mauve), 0 8px 20px rgba(168, 98, 106, .15); }
+
+/* ---------- Tombol ---------- */
+.btn, .add, .chip, .news button, .arrow, .nav2 button {
+  transition: transform .2s ease, box-shadow .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(43, 35, 37, .22); }
+.btn.m:hover { box-shadow: 0 10px 22px rgba(168, 98, 106, .35); }
+.btn:active, .add:active, .chip:active { transform: scale(.96); box-shadow: none; }
+.add:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(168, 98, 106, .32); }
+.chip:hover { transform: translateY(-2px); }
+.chip.on { box-shadow: 0 6px 14px rgba(168, 98, 106, .3); }
+.news button:hover { transform: rotate(-12deg) scale(1.08); }
+.arrow:hover, .nav2 button:hover:not(:disabled) { transform: scale(1.1); box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
+
+/* ---------- Hero (beranda) & judul halaman ---------- */
+.hero .photo img { animation: a2-zoomout 1.8s cubic-bezier(.2, .7, .2, 1) backwards; }
+.script { animation: a2-ambang 6s ease-in-out 1.2s infinite; }
+.tag { transition: transform .25s ease, box-shadow .25s ease; }
+.tag:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(168, 98, 106, .18); }
+
+/* ---------- Kartu & gambar ---------- */
+.card .ph img, .cat .ph img, .story-photo img { transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+.card:hover .ph img, .cat:hover .ph img, .story-photo:hover img { transform: scale(1.08); }
+
+.card h3 { transition: color .25s ease; }
+.card:hover h3 { color: var(--mauve); }
+
+.prods .card { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
+.prods .card:hover { transform: translateY(-8px); box-shadow: 0 18px 34px rgba(90, 50, 55, .16); }
+
+.grid .card { transition: transform .35s cubic-bezier(.2, .7, .2, 1), box-shadow .35s ease; }
+.grid .card:hover { transform: translateY(-8px); box-shadow: 0 18px 34px rgba(90, 50, 55, .16); }
+
+.badge { animation: a2-muncul .4s .5s ease backwards; }
+.cat:hover { transform: translateY(-6px); }
+
+/* ---------- Keunggulan, nilai, langkah ---------- */
+.feat div svg, .val svg { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.feat div:hover svg { transform: scale(1.18) rotate(-6deg); }
+.val:hover svg { transform: scale(1.15) rotate(-8deg); }
+
+.step { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.step:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(168, 98, 106, .14); border-color: var(--mauve); }
+.num { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+.step:hover .num { transform: rotate(360deg) scale(1.1); }
+
+.ci { transition: transform .25s ease, box-shadow .25s ease; }
+.ci:hover { transform: translateX(6px); box-shadow: 0 8px 22px rgba(168, 98, 106, .16); }
+.ico { transition: background .25s ease, transform .35s ease; }
+.ci:hover .ico { background: var(--blush2); transform: scale(1.1); }
+
+/* ---------- Form & FAQ ---------- */
+.form input, .form select, .form textarea { transition: border-color .25s ease, box-shadow .25s ease, background .25s ease; }
+.form input:focus, .form select:focus, .form textarea:focus { background: #fff; box-shadow: 0 0 0 4px rgba(168, 98, 106, .14); }
+
+.faq details { transition: box-shadow .25s ease, transform .25s ease; }
+.faq details:hover { transform: translateX(4px); box-shadow: 0 6px 18px rgba(168, 98, 106, .14); }
+.faq details[open] p { animation: a2-buka .4s ease; }
+
+/* ---------- Footer ---------- */
+footer li a { display: inline-block; transition: opacity .2s ease, transform .2s ease; }
+footer li a:hover { transform: translateX(4px); text-decoration: none; }
+.soc a:hover { transform: translateY(-4px); }
+.news { transition: box-shadow .3s ease; }
+.news:focus-within { box-shadow: 0 0 0 3px rgba(168, 98, 106, .5); }
+
+/* ---------- Hormati pengguna yang mematikan animasi ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rv.rv.rv { opacity: 1 !important; transform: none !important; }
+}

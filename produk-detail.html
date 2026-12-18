@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Produk | A2</title>
+  <meta name="description" content="Detail produk A2 Fashion & Style">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animasi.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS khusus halaman detail (diberi awalan pd- supaya tidak bentrok dengan style.css) -->
+  <style>
+    :root {
+      --pd-mauve: #a5666b;
+      --pd-mauve-dark: #8c5156;
+      --pd-blush: #f3e3e0;
+      --pd-ink: #2b2224;
+      --pd-muted: #7a6b6d;
+    }
+    .pd-wrap { max-width: 1100px; margin: 0 auto; padding: 110px 20px 60px; font-family: 'DM Sans', sans-serif; color: var(--pd-ink); }
+    .pd-back { display: inline-block; margin-bottom: 20px; color: var(--pd-mauve); text-decoration: none; font-weight: 500; }
+    .pd-back:hover { text-decoration: underline; }
+
+    .pd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: stretch; }
+    /* Tinggi kolom kanan mengikuti tinggi foto, jadi kiri-kanan selalu sejajar */
+    .pd-right { position: relative; }
+    .pd-right-inner { position: absolute; inset: 0; display: flex; flex-direction: column; overflow-y: auto; padding-right: 4px; }
+    .pd-photo { position: relative; background: var(--pd-blush); border-radius: 20px; overflow: hidden; aspect-ratio: 1 / 1.1; }
+    .pd-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pd-badge { position: absolute; top: 14px; left: 14px; background: var(--pd-mauve); color: #fff; padding: 5px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; }
+
+    .pd-kategori { color: var(--pd-muted); font-size: 14px; margin: 0 0 6px; }
+    .pd-nama { font-family: 'Playfair Display', serif; font-size: 36px; line-height: 1.2; margin: 0 0 14px; }
+    .pd-harga-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .pd-harga { font-size: 28px; font-weight: 700; color: var(--pd-mauve); }
+    .pd-harga-normal { font-size: 17px; color: var(--pd-muted); text-decoration: line-through; }
+
+    .pd-ukuran { display: inline-block; padding: 5px 14px; border: 1.5px solid var(--pd-mauve); border-radius: 999px; color: var(--pd-mauve); font-weight: 500; font-size: 14px; align-self: center; }
+
+    .pd-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .pd-btn { flex: 1 1 180px; padding: 14px 20px; border-radius: 999px; font: 700 16px 'DM Sans', sans-serif; cursor: pointer; text-align: center; text-decoration: none; border: 2px solid var(--pd-mauve); transition: background .2s, color .2s; }
+    .pd-btn-primary { background: var(--pd-mauve); color: #fff; }
+    .pd-btn-primary:hover { background: var(--pd-mauve-dark); border-color: var(--pd-mauve-dark); }
+    .pd-btn-outline { background: #fff; color: var(--pd-mauve); }
+    .pd-btn-outline:hover { background: var(--pd-blush); }
+
+    .pd-info { border-top: 1px solid #ead9d6; margin-top: auto; }
+    .pd-acc { border-bottom: 1px solid #ead9d6; }
+    .pd-acc-head { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px 0; background: none; border: 0; cursor: pointer; font: 700 16px 'DM Sans', sans-serif; color: var(--pd-ink); text-align: left; }
+    .pd-acc-head:hover { color: var(--pd-mauve); }
+    .pd-acc-head:focus-visible { outline: 2px solid var(--pd-mauve); outline-offset: 2px; border-radius: 6px; }
+    .pd-plus { font-size: 24px; line-height: 1; color: var(--pd-mauve); transition: transform .35s ease; }
+    .pd-acc.open .pd-plus { transform: rotate(45deg); }
+    .pd-acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+    .pd-acc.open .pd-acc-body { grid-template-rows: 1fr; }
+    .pd-acc-body > div { overflow: hidden; }
+    .pd-acc-body p { margin: 0; padding-bottom: 16px; line-height: 1.7; color: #4a3d3f; opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .4s ease; }
+    .pd-acc.open .pd-acc-body p { opacity: 1; transform: none; transition-delay: .08s; }
+
+    .pd-lainnya { margin-top: 60px; }
+    .pd-lainnya h2 { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 18px; }
+    .pd-lainnya-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .pd-card { background: #fff; border-radius: 18px; padding: 10px; text-decoration: none; color: inherit; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+    .pd-card img { width: 100%; aspect-ratio: 1 / 1.1; object-fit: cover; border-radius: 12px; background: var(--pd-blush); display: block; }
+    .pd-card h3 { font-size: 16px; margin: 10px 4px 4px; }
+    .pd-card span { color: var(--pd-mauve); font-weight: 700; margin: 0 4px 6px; display: block; }
+
+    .pd-kosong { text-align: center; padding: 80px 0; }
+
+    .pd-toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%) translateY(20px); background: var(--pd-ink); color: #fff; padding: 12px 22px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .3s; z-index: 999; font-family: 'DM Sans', sans-serif; }
+    .pd-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+
+    /* ===== ANIMASI ===== */
+    @keyframes pd-masuk { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    @keyframes pd-foto { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+    @keyframes pd-pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+
+    /* Satu urutan masuk saat halaman dibuka: foto lalu info mengalir ke bawah */
+    .pd-photo { animation: pd-foto .7s cubic-bezier(.2,.7,.2,1) both; }
+    .pd-right-inner > * { animation: pd-masuk .6s cubic-bezier(.2,.7,.2,1) both; }
+    .pd-right-inner > :nth-child(1) { animation-delay: .10s; }
+    .pd-right-inner > :nth-child(2) { animation-delay: .18s; }
+    .pd-right-inner > :nth-child(3) { animation-delay: .26s; }
+    .pd-right-inner > :nth-child(4) { animation-delay: .34s; }
+    .pd-right-inner > :nth-child(5) { animation-delay: .42s; }
+    .pd-badge { animation: pd-pop .5s .6s cubic-bezier(.2,.7,.2,1) both; }
+
+    /* Foto: zoom halus saat disentuh kursor */
+    .pd-photo img { transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .pd-photo:hover img { transform: scale(1.06); }
+
+    /* Tombol */
+    .pd-btn { transition: transform .2s ease, box-shadow .2s ease, background .2s, color .2s; }
+    .pd-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(165,102,107,.28); }
+    .pd-btn:active { transform: translateY(0) scale(.98); box-shadow: none; }
+    .pd-back { transition: transform .2s ease; }
+    .pd-back:hover { transform: translateX(-4px); text-decoration: none; }
+
+    /* Produk Lainnya */
+    .pd-card { transition: transform .3s ease, box-shadow .3s ease; }
+    .pd-card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px rgba(0,0,0,.1); }
+    .pd-card img { transition: transform .5s ease; }
+    .pd-card:hover img { transform: scale(1.03); }
+    .pd-lainnya { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .pd-lainnya.tampil { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .pd-lainnya { opacity: 1; transform: none; }
+    }
+
+    @media (max-width: 800px) {
+      .pd-grid { grid-template-columns: 1fr; gap: 24px; }
+      .pd-right-inner { position: static; overflow: visible; }
+      .pd-nama { font-size: 28px; }
+      .pd-lainnya-grid { grid-template-columns: repeat(2, 1fr); }
+      .pd-wrap { padding-top: 90px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== NAVBAR: ganti bagian ini dengan <header>/<nav> yang sama persis dari produk.html ====== -->
+  <!-- (salin dari produk.html supaya logo, menu, dan kolom cari sama) -->
+
+  <main class="pd-wrap">
+    <a href="produk.html" class="pd-back">← Kembali ke Produk</a>
+    <div id="pd-isi"></div>
+    <section class="pd-lainnya" id="pd-lainnya" hidden>
+      <h2>Produk Lainnya</h2>
+      <div class="pd-lainnya-grid" id="pd-lainnya-grid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer id="kontak">
+    <div class="wrap">
+      <div class="fgrid">
+
+        <div>
+          <a class="logo" href="index.html">
+            <img src="images/footer.png" alt="A2 Store">
+          </a>
+          <p>Fashion wanita yang nyaman, rapi, dan siap menemani harimu.</p>
+        </div>
+
+        <div>
+          <h4>Tautan</h4>
+          <ul>
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Ikuti kami</h4>
+          <div class="soc">
+            <a href="https://www.instagram.com/2a_boutiquestore/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+            </a>
+            <a href="https://wa.me/6281245710261" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.4L3 21z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2L9 9z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4>Newsletter</h4>
+          <p>Dapatkan info promo dan koleksi terbaru.</p>
+          <div class="news">
+            <input type="email" placeholder="Alamat email kamu" aria-label="Email">
+            <button aria-label="Kirim">➤</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="copy">
+        <span>© 2026 A2 Store. Hak cipta dilindungi.</span>
+        <span>Syarat &amp; Ketentuan | Kebijakan Privasi</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="pd-toast" id="pd-toast"></div>
+
+  <script>
+    const NOMOR_WA = '6281245710261';
+
+    // Kunci HARUS sama dengan "slug" di products.json
+    const GAMBAR_PRODUK = {
+      'fleur-cardigan': 'images/16.png',
+      'sienna-cardigan': 'images/12.png',
+      'mocca-zip-top': 'images/13.png',
+      'coco-cardigan': 'images/14.png',
+      'dahlia-shirt': 'images/hm2.png',
+      'aurora-shirt': 'images/18.png',
+      'honey-shirt': 'images/19.png',
+      'bunny-shirt': 'images/20.png',
+      'noura-dress': 'images/21.png',
+      'selena-dress': 'images/24.png',
+      'safira-dress': 'images/26.png',
+      'queen-elora-dress': 'images/27.png',
+      'amara-dress': 'images/29.png',
+      'rosie-dress': 'images/30.png',
+      'flora-set': 'images/31.png',
+      'luna-set': 'images/32.png',
+      'ivory-set': 'images/33.png',
+      'lilac-skirt': 'images/34.png',
+      'misty-pants': 'images/35.png',
+      'smoky-pants': 'images/36.png',
+      'denim-muse-jacket': 'images/46.png',
+      'mocha-bloom-shirt': 'images/47.png',
+      'mauve-pearl-top': 'images/48.png',
+      'latte-collar-top': 'images/49.png',
+      'white-rose-blouse': 'images/50.png',
+      'ribbon-crop-cardigan': 'images/51.png'
+    };
+
+    const rupiah = n => 'Rp' + Number(n).toLocaleString('id-ID');
+    const gambar = slug => GAMBAR_PRODUK[slug] || '';
+    const el = id => document.getElementById(id);
+
+    function toast(teks) {
+      const t = el('pd-toast');
+      t.textContent = teks;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function tampilkanKosong() {
+      el('pd-isi').innerHTML = `
+        <div class="pd-kosong">
+          <h2>Produk tidak ditemukan</h2>
+          <p>Produk yang kamu cari mungkin sudah tidak tersedia.</p>
+          <a class="pd-btn pd-btn-primary" href="produk.html" style="display:inline-block;margin-top:14px;">Lihat semua produk</a>
+        </div>`;
+    }
+
+    function tampilkanDetail(p) {
+      document.title = p.name + ' | A2';
+      const md = document.querySelector('meta[name="description"]');
+      if (md) md.content = p.name + ' – ' + p.warna_desain.slice(0, 120);
+
+      const diskon = p.diskon_persen > 0;
+      const pesanWA = `Halo A2, saya mau pesan ${p.name} (${rupiah(p.harga)}). Apakah masih tersedia?`;
+      const linkWA = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(pesanWA)}`;
+
+      el('pd-isi').innerHTML = `
+        <div class="pd-grid">
+          <div class="pd-photo">
+            ${diskon ? `<span class="pd-badge">-${p.diskon_persen}%</span>` : ''}
+            <img src="${gambar(p.slug)}" alt="${esc(p.name)}" onerror="this.style.display='none'">
+          </div>
+          <div class="pd-right"><div class="pd-right-inner">
+            <p class="pd-kategori">${esc(p.kategori)}</p>
+            <h1 class="pd-nama">${esc(p.name)}</h1>
+            <div class="pd-harga-row">
+              <span class="pd-harga">${rupiah(p.harga)}</span>
+              ${diskon && p.harga_normal ? `<span class="pd-harga-normal">${rupiah(p.harga_normal)}</span>` : ''}
+              <span class="pd-ukuran">${esc(p.ukuran.split('(')[0].trim())}</span>
+            </div>
+
+            <div class="pd-actions">
+              <a class="pd-btn pd-btn-primary" href="${linkWA}" target="_blank" rel="noopener">Pesan Sekarang</a>
+              <button class="pd-btn pd-btn-outline" id="pd-keranjang" type="button">Tambah ke Keranjang</button>
+            </div>
+
+            <div class="pd-info">
+              <div class="pd-acc"><button class="pd-acc-head" type="button" aria-expanded="false">Warna &amp; Desain<span class="pd-plus">+</span></button><div class="pd-acc-body"><div><p>${esc(p.warna_desain)}</p></div></div></div>
+              <div class="pd-acc"><button class="pd-acc-head" type="button" aria-expanded="false">Bahan &amp; Tekstur<span class="pd-plus">+</span></button><div class="pd-acc-body"><div><p>${esc(p.bahan)}</p></div></div></div>
+              <div class="pd-acc"><button class="pd-acc-head" type="button" aria-expanded="false">Model &amp; Potongan<span class="pd-plus">+</span></button><div class="pd-acc-body"><div><p>${esc(p.model)}</p></div></div></div>
+              <div class="pd-acc"><button class="pd-acc-head" type="button" aria-expanded="false">Ukuran<span class="pd-plus">+</span></button><div class="pd-acc-body"><div><p>${esc(p.ukuran)}</p></div></div></div>
+              <div class="pd-acc"><button class="pd-acc-head" type="button" aria-expanded="false">Perawatan<span class="pd-plus">+</span></button><div class="pd-acc-body"><div><p>${esc(p.perawatan)}</p></div></div></div>
+            </div>
+          </div></div>
+        </div>`;
+
+      // Tahap keranjang menyusul; sementara hanya notifikasi
+      document.querySelectorAll('.pd-acc-head').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const acc = btn.parentElement;
+          const buka = !acc.classList.contains('open');
+          acc.classList.toggle('open', buka);
+          btn.setAttribute('aria-expanded', buka);
+        });
+      });
+
+      el('pd-keranjang').addEventListener('click', () => toast('Fitur keranjang segera hadir'));
+    }
+
+    function tampilkanLainnya(semua, p) {
+      let lain = semua.filter(x => x.kategori === p.kategori && x.slug !== p.slug);
+      const sisa = semua.filter(x => x.slug !== p.slug && !lain.includes(x)).sort(() => Math.random() - .5);
+      lain = lain.concat(sisa).slice(0, 4);
+      if (!lain.length) return;
+      el('pd-lainnya-grid').innerHTML = lain.map(x => `
+        <a class="pd-card" href="produk-detail.html?slug=${encodeURIComponent(x.slug)}">
+          <img src="${gambar(x.slug)}" alt="${esc(x.name)}" loading="lazy">
+          <h3>${esc(x.name)}</h3>
+          <span>${rupiah(x.harga)}</span>
+        </a>`).join('');
+      el('pd-lainnya').hidden = false;
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('tampil'); io.unobserve(e.target); }
+      }), { threshold: 0.15 });
+      io.observe(el('pd-lainnya'));
+    }
+
+    (async function init() {
+      const slug = new URLSearchParams(location.search).get('slug');
+      try {
+        const res = await fetch('products.json');
+        if (!res.ok) throw new Error('products.json tidak bisa dibuka');
+        const semua = await res.json();
+        const p = semua.find(x => x.slug === slug);
+        if (!p) return tampilkanKosong();
+        tampilkanDetail(p);
+        tampilkanLainnya(semua, p);
+      } catch (err) {
+        console.error(err);
+        el('pd-isi').innerHTML = '<div class="pd-kosong"><h2>Gagal memuat produk</h2><p>Coba muat ulang halaman.</p></div>';
+      }
+    })();
+  </script>
+</body>
+</html>
